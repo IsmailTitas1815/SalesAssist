@@ -130,6 +130,8 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id,
+      email: insertUser.email || null,
+      role: insertUser.role || "user",
     };
     this.users.set(id, user);
     return user;
@@ -159,6 +161,12 @@ export class MemStorage implements IStorage {
     const newCustomer: Customer = {
       ...customer,
       id,
+      email: customer.email || null,
+      phone: customer.phone || null,
+      company: customer.company || null,
+      address: customer.address || null,
+      notes: customer.notes || null,
+      status: customer.status || "active",
       createdAt: new Date(),
     };
     this.customers.set(id, newCustomer);
@@ -193,6 +201,13 @@ export class MemStorage implements IStorage {
     const newLead: Lead = {
       ...lead,
       id,
+      customerId: lead.customerId || null,
+      contactEmail: lead.contactEmail || null,
+      value: lead.value || null,
+      status: lead.status || "new",
+      priority: lead.priority || "medium",
+      expectedCloseDate: lead.expectedCloseDate || null,
+      description: lead.description || null,
       createdAt: new Date(),
     };
     this.leads.set(id, newLead);
@@ -233,6 +248,8 @@ export class MemStorage implements IStorage {
     const newInteraction: Interaction = {
       ...interaction,
       id,
+      customerId: interaction.customerId || null,
+      leadId: interaction.leadId || null,
       createdAt: new Date(),
     };
     this.interactions.set(id, newInteraction);
